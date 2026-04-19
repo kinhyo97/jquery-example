@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM Add / Remove Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">DOM</p>
+        <h1>DOM Add / Remove</h1>
+        <p>append()와 remove()로 리스트 항목을 직접 추가하고 제거하는 가장 기본적인 DOM 조작 데모입니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-add-item">Append Item</button>
+          <button type="button" class="btn-secondary js-remove-item">Remove Last</button>
+        </div>
+        <div class="demo-panel">
+          <ul class="ajax-list js-dom-list">
+            <li class="ajax-item">기본 항목 1</li>
+            <li class="ajax-item">기본 항목 2</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      var count = 3;
+
+      $(".js-add-item").on("click", function () {
+        $(".js-dom-list").append('<li class="ajax-item">추가된 항목 ' + count + "</li>");
+        count += 1;
+      });
+
+      $(".js-remove-item").on("click", function () {
+        $(".js-dom-list li:last").remove();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Callback Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Sequence</p>
+        <h1>Callback Flow</h1>
+        <p>첫 애니메이션이 끝난 뒤 다음 메시지가 이어지는 콜백 흐름을 확인해보세요.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-run-callback">Run Callback</button>
+        </div>
+        <div class="demo-panel">
+          <p class="demo-copy js-callback-target">이 문장은 먼저 사라집니다.</p>
+          <p class="demo-copy js-callback-message">아직 순서가 실행되지 않았습니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-run-callback").on("click", function () {
+        $(".js-callback-target").stop(true, true).show();
+        $(".js-callback-message").text("애니메이션을 시작했습니다.");
+
+        $(".js-callback-target").hide("slow", function () {
+          $(".js-callback-message").text("첫 동작이 끝나서 콜백이 실행되었습니다.");
+        });
+      });
+    });
+  </script>
+</body>
+</html>

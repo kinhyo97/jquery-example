@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Value / Form Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Form</p>
+        <h1>Value / Form</h1>
+        <p>입력창의 값을 읽어서 아래 결과 패널에 반영하는 val() 기반의 폼 처리 데모입니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <input type="text" class="demo-input js-name-input" placeholder="이름을 입력해보세요.">
+          <button type="button" class="btn-primary js-name-submit">Apply Value</button>
+        </div>
+        <div class="demo-panel">
+          <p class="demo-copy js-name-result">아직 입력된 값이 없습니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-name-submit").on("click", function () {
+        var value = $(".js-name-input").val();
+
+        if (!value) {
+          $(".js-name-result").text("입력값이 비어 있습니다.");
+          return;
+        }
+
+        $(".js-name-result").text("현재 입력된 값은 '" + value + "' 입니다.");
+      });
+    });
+  </script>
+</body>
+</html>

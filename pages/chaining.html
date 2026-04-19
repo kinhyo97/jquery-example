@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chaining Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Sequence</p>
+        <h1>Chaining Demo</h1>
+        <p>색상 변경부터 숨김, 재등장까지 하나의 체인으로 이어지는 흐름을 눌러보세요.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-run-chain">Run Chain</button>
+        </div>
+        <div class="demo-box js-chain-box">Chain</div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-run-chain").on("click", function () {
+        $(".js-chain-box")
+          .stop(true, true)
+          .css("background", "#d8c36a")
+          .slideUp(700)
+          .slideDown(700)
+          .queue(function (next) {
+            $(this).css("background", "#3d5e2e");
+            next();
+          });
+      });
+    });
+  </script>
+</body>
+</html>

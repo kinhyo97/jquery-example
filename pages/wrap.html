@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wrap()</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">DOM</p>
+        <h1>wrap()</h1>
+        <p>요소 하나를 새로운 래퍼로 감싸서 스타일 레이어를 하나 더 만드는 wrap() 메서드 데모입니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-wrap-target">Wrap Element</button>
+        </div>
+        <p class="demo-copy js-wrap-text">이 문장을 래퍼 박스로 감싸보세요.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-wrap-target").on("click", function () {
+        if ($(".js-wrap-text").parent().hasClass("wrap-shell")) {
+          return;
+        }
+
+        $(".js-wrap-text").wrap('<div class="wrap-shell"></div>');
+      });
+    });
+  </script>
+</body>
+</html>

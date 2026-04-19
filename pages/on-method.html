@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>on() method</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Events</p>
+        <h1>on() method</h1>
+        <p>추가 버튼으로 나중에 생긴 요소에도 클릭 이벤트가 먹는 delegated on() 패턴을 보여줍니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-add-chip">Add Chip</button>
+        </div>
+        <div class="chip-wrap js-chip-wrap">
+          <button type="button" class="chip">Chip 1</button>
+          <button type="button" class="chip">Chip 2</button>
+        </div>
+        <div class="demo-panel">
+          <p class="demo-copy js-on-result">칩을 눌러보세요. 새로 추가된 칩도 클릭됩니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      var chipCount = 3;
+
+      $(".js-add-chip").on("click", function () {
+        $(".js-chip-wrap").append('<button type="button" class="chip">Chip ' + chipCount + "</button>");
+        chipCount += 1;
+      });
+
+      $(".js-chip-wrap").on("click", ".chip", function () {
+        $(".chip").removeClass("is-active");
+        $(this).addClass("is-active");
+        $(".js-on-result").text($(this).text() + " 가 선택되었습니다.");
+      });
+    });
+  </script>
+</body>
+</html>

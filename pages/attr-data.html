@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attr / Data Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Attributes</p>
+        <h1>Attr / Data</h1>
+        <p>data-* 값을 읽어서 카드 정보를 보여주고, attr()로 속성을 변경하는 흐름을 확인해보세요.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="mini-card-grid">
+          <button type="button" class="mini-card js-profile-card" data-role="Designer" data-level="Senior">Mina</button>
+          <button type="button" class="mini-card js-profile-card" data-role="Publisher" data-level="Junior">Jin</button>
+        </div>
+        <div class="demo-panel">
+          <p class="demo-copy js-attr-result">카드를 누르면 data-role과 data-level을 읽어옵니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-profile-card").on("click", function () {
+        var name = $(this).text();
+        var role = $(this).data("role");
+        var level = $(this).data("level");
+
+        $(this).attr("aria-pressed", "true");
+        $(".js-attr-result").text(name + "의 role은 " + role + ", level은 " + level + "입니다.");
+      });
+    });
+  </script>
+</body>
+</html>

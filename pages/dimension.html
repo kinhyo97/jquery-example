@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dimension()</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Measurement</p>
+        <h1>dimension()</h1>
+        <p>width(), innerWidth(), outerWidth() 같은 치수 관련 메서드 값을 버튼으로 바로 읽어옵니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-read-dimension">Read Dimension</button>
+        </div>
+        <div class="dimension-box js-dimension-box">Measure me</div>
+        <div class="demo-panel">
+          <p class="demo-copy js-dimension-result">가로/세로 값을 아직 읽지 않았습니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-read-dimension").on("click", function () {
+        var $box = $(".js-dimension-box");
+        var text = "width: " + $box.width() + " / innerWidth: " + $box.innerWidth() + " / outerWidth: " + $box.outerWidth();
+
+        $(".js-dimension-result").text(text);
+      });
+    });
+  </script>
+</body>
+</html>

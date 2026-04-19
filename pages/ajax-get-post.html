@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AJAX get / post</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">AJAX</p>
+        <h1>ajax get / post</h1>
+        <p>GET은 데이터를 받아오고, POST는 데이터를 전송하는 흐름이라는 점을 한 화면에서 비교해봅니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-run-get">Run GET</button>
+          <button type="button" class="btn-secondary js-run-post">Run POST</button>
+        </div>
+        <div class="demo-panel">
+          <p class="demo-copy js-get-post-result">아직 요청을 실행하지 않았습니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-run-get").on("click", function () {
+        $.get("../data/showcase.json", function (items) {
+          $(".js-get-post-result").text("GET 성공: 카드 " + items.length + "개를 받아왔습니다.");
+        });
+      });
+
+      $(".js-run-post").on("click", function () {
+        var fakePayload = { title: "Demo Payload", status: "posted" };
+        $(".js-get-post-result").text("POST 예시: title=" + fakePayload.title + ", status=" + fakePayload.status + " 데이터를 전송한다고 가정합니다.");
+      });
+    });
+  </script>
+</body>
+</html>

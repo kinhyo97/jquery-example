@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mouseover vs hover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Events</p>
+        <h1>mouseover vs hover</h1>
+        <p>mouseover는 진입만 잡고, hover는 진입과 이탈을 묶어서 처리하는 차이를 보여주는 데모입니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="compare-grid">
+          <div class="event-box js-hover-over">mouseover only</div>
+          <div class="event-box js-hover-pair">hover in / out</div>
+        </div>
+        <div class="demo-panel">
+          <p class="demo-copy js-hover-compare-result">두 박스에 마우스를 올렸다 떼면서 로그를 확인해보세요.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-hover-over").on("mouseover", function () {
+        $(".js-hover-compare-result").text("mouseover: 마우스가 올라왔을 때만 실행됩니다.");
+      });
+
+      $(".js-hover-pair").hover(
+        function () {
+          $(".js-hover-compare-result").text("hover in: 진입할 때 실행됩니다.");
+        },
+        function () {
+          $(".js-hover-compare-result").text("hover out: 빠져나갈 때도 실행됩니다.");
+        }
+      );
+    });
+  </script>
+</body>
+</html>

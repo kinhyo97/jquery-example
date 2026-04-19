@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selectors Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Selectors</p>
+        <h1>Selectors</h1>
+        <p>첫 번째, 짝수 번째, 특정 클래스처럼 선택자 기준으로 원하는 요소만 골라내는 흐름을 보여줍니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-select-first">First Item</button>
+          <button type="button" class="btn-secondary js-select-even">Even Items</button>
+          <button type="button" class="btn-secondary js-select-reset">Reset</button>
+        </div>
+        <div class="selector-grid">
+          <div class="selector-item js-selector-item">Item 1</div>
+          <div class="selector-item js-selector-item">Item 2</div>
+          <div class="selector-item js-selector-item">Item 3</div>
+          <div class="selector-item js-selector-item">Item 4</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-select-first").on("click", function () {
+        $(".js-selector-item").removeClass("is-highlight");
+        $(".js-selector-item:first").addClass("is-highlight");
+      });
+
+      $(".js-select-even").on("click", function () {
+        $(".js-selector-item").removeClass("is-highlight");
+        $(".js-selector-item:even").addClass("is-highlight");
+      });
+
+      $(".js-select-reset").on("click", function () {
+        $(".js-selector-item").removeClass("is-highlight");
+      });
+    });
+  </script>
+</body>
+</html>

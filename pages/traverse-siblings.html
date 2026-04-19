@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Siblings Traversing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Traversing</p>
+        <h1>형제요소 traverse</h1>
+        <p>한 요소를 선택했을 때 siblings()로 나머지 형제 요소만 따로 흐리게 처리하는 패턴입니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="mini-card-grid">
+          <button type="button" class="mini-card js-sibling-card">Sibling 1</button>
+          <button type="button" class="mini-card js-sibling-card">Sibling 2</button>
+          <button type="button" class="mini-card js-sibling-card">Sibling 3</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-sibling-card").on("click", function () {
+        $(".js-sibling-card").removeClass("is-active is-dim");
+        $(this).addClass("is-active");
+        $(this).siblings().addClass("is-dim");
+      });
+    });
+  </script>
+</body>
+</html>

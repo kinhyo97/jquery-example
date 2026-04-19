@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filtering Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Filtering</p>
+        <h1>Filtering</h1>
+        <p>조건에 맞는 요소만 보여주고 나머지는 흐리게 처리하는 필터링 패턴을 체험해보세요.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="filter-chips">
+          <button type="button" class="btn-primary js-filter-btn" data-filter="all">All</button>
+          <button type="button" class="btn-secondary js-filter-btn" data-filter="effects">Effects</button>
+          <button type="button" class="btn-secondary js-filter-btn" data-filter="state">State</button>
+          <button type="button" class="btn-secondary js-filter-btn" data-filter="async">Async</button>
+        </div>
+        <div class="mini-card-grid">
+          <article class="mini-card js-filter-item" data-group="effects"><h2>Hide / Show</h2><p>기본 효과 데모</p></article>
+          <article class="mini-card js-filter-item" data-group="effects"><h2>Fade</h2><p>페이드 효과 데모</p></article>
+          <article class="mini-card js-filter-item" data-group="state"><h2>Toggle</h2><p>상태 전환 데모</p></article>
+          <article class="mini-card js-filter-item" data-group="async"><h2>AJAX</h2><p>비동기 데이터 데모</p></article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-filter-btn").on("click", function () {
+        var filter = $(this).data("filter");
+
+        $(".js-filter-btn").removeClass("btn-primary").addClass("btn-secondary");
+        $(this).removeClass("btn-secondary").addClass("btn-primary");
+
+        $(".js-filter-item").removeClass("is-dim");
+
+        if (filter === "all") {
+          return;
+        }
+
+        $(".js-filter-item").filter(function () {
+          return $(this).data("group") !== filter;
+        }).addClass("is-dim");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Each Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Loop</p>
+        <h1>each() Loop</h1>
+        <p>여러 요소를 순회하면서 순서대로 번호를 붙이는 each() 반복 패턴을 보여줍니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-run-each">Run each()</button>
+        </div>
+        <div class="mini-card-grid">
+          <div class="mini-card js-each-item"><h2>Card</h2><p>번호가 붙기 전 상태입니다.</p></div>
+          <div class="mini-card js-each-item"><h2>Card</h2><p>번호가 붙기 전 상태입니다.</p></div>
+          <div class="mini-card js-each-item"><h2>Card</h2><p>번호가 붙기 전 상태입니다.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-run-each").on("click", function () {
+        $(".js-each-item").each(function (index) {
+          $(this).find("h2").text("Card " + (index + 1));
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">Events</p>
+        <h1>Events</h1>
+        <p>클릭, 더블클릭, 마우스 진입처럼 사용자 행동에 반응하는 이벤트 흐름을 바로 체험할 수 있습니다.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="event-pad js-event-pad">여기를 클릭하거나 마우스를 올려보세요.</div>
+        <div class="demo-panel">
+          <p class="demo-copy js-event-status">아직 이벤트가 발생하지 않았습니다.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      var $pad = $(".js-event-pad");
+      var $status = $(".js-event-status");
+
+      $pad.on("mouseenter", function () {
+        $status.text("mouseenter: 마우스가 영역 안으로 들어왔습니다.");
+      });
+
+      $pad.on("click", function () {
+        $status.text("click: 한 번 클릭했습니다.");
+      });
+
+      $pad.on("dblclick", function () {
+        $status.text("dblclick: 더블클릭 이벤트가 실행되었습니다.");
+      });
+    });
+  </script>
+</body>
+</html>

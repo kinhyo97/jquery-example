@@ -1,0 +1,226 @@
+[
+  {
+    "title": "Selectors",
+    "description": "첫 번째나 짝수 번째처럼 조건에 맞는 요소만 선택하는 기본 선택자 흐름을 확인해보세요.",
+    "category": "Selectors",
+    "tag": "Basic",
+    "href": "./pages/selectors.html"
+  },
+  {
+    "title": "Events",
+    "description": "클릭, 더블클릭, 마우스 진입처럼 사용자 동작에 반응하는 이벤트를 체험해보세요.",
+    "category": "Events",
+    "tag": "UI",
+    "href": "./pages/events.html"
+  },
+  {
+    "title": "mouseover vs mouseenter",
+    "description": "내부 요소를 오갈 때 mouseover와 mouseenter의 호출 차이를 직접 비교해보세요.",
+    "category": "Events",
+    "tag": "Compare",
+    "href": "./pages/mouseover-mouseenter.html"
+  },
+  {
+    "title": "mouseover vs hover",
+    "description": "mouseover는 진입만, hover는 진입과 이탈을 함께 다루는 차이를 보여줍니다.",
+    "category": "Events",
+    "tag": "Compare",
+    "href": "./pages/mouseover-hover.html"
+  },
+  {
+    "title": "focus / blur",
+    "description": "입력창 focus 상태와 blur 이탈 시점에 따라 상태 문구와 스타일이 바뀌는 흐름입니다.",
+    "category": "Events",
+    "tag": "Form",
+    "href": "./pages/focus-blur.html"
+  },
+  {
+    "title": "on() method",
+    "description": "나중에 추가된 요소에도 이벤트가 먹는 delegated on() 패턴을 확인해보세요.",
+    "category": "Events",
+    "tag": "Advanced",
+    "href": "./pages/on-method.html"
+  },
+  {
+    "title": "Hide / Show",
+    "description": "버튼을 눌러 문장이 사라졌다가 다시 나타나는 가장 기본적인 효과를 확인해보세요.",
+    "category": "Effects",
+    "tag": "Basic",
+    "href": "./pages/hide-show.html"
+  },
+  {
+    "title": "Slide Panel",
+    "description": "패널이 접히고 펼쳐지는 슬라이드 동작을 직접 눌러보며 확인할 수 있습니다.",
+    "category": "Effects",
+    "tag": "Motion",
+    "href": "./pages/slide.html"
+  },
+  {
+    "title": "Fade Motion",
+    "description": "요소가 서서히 사라지고 다시 나타나는 페이드 효과를 바로 체험해보세요.",
+    "category": "Effects",
+    "tag": "Motion",
+    "href": "./pages/fade.html"
+  },
+  {
+    "title": "Class Toggle",
+    "description": "클릭 한 번으로 활성 상태가 바뀌는 가장 실전적인 UI 패턴을 보여줍니다.",
+    "category": "State",
+    "tag": "UI",
+    "href": "./pages/class-toggle.html"
+  },
+  {
+    "title": "Chaining Demo",
+    "description": "하나의 선택자 뒤에 여러 메서드를 이어 쓰는 체이닝 흐름을 확인해보세요.",
+    "category": "Sequence",
+    "tag": "Flow",
+    "href": "./pages/chaining.html"
+  },
+  {
+    "title": "Callback Flow",
+    "description": "첫 동작이 끝난 뒤 다음 동작이 실행되는 순서를 버튼으로 바로 확인할 수 있습니다.",
+    "category": "Sequence",
+    "tag": "Flow",
+    "href": "./pages/callback.html"
+  },
+  {
+    "title": "AJAX Load",
+    "description": "새로고침 없이 JSON 데이터를 불러와 화면 일부만 바꾸는 흐름을 보여줍니다.",
+    "category": "Async",
+    "tag": "Data",
+    "href": "./pages/ajax.html"
+  },
+  {
+    "title": "Traversing",
+    "description": "closest(), find(), siblings()를 이용해 원하는 위치의 요소를 찾아가는 패턴을 확인해보세요.",
+    "category": "Traversing",
+    "tag": "DOM",
+    "href": "./pages/traversing.html"
+  },
+  {
+    "title": "부모요소 traverse",
+    "description": "child 요소에서 parent()를 타고 올라가 부모 박스를 선택하는 흐름을 보여줍니다.",
+    "category": "Traversing",
+    "tag": "Parent",
+    "href": "./pages/traverse-parent.html"
+  },
+  {
+    "title": "자식요소 traverse",
+    "description": "children()으로 부모 내부 자식 요소 전체를 선택해 한 번에 상태를 바꿔봅니다.",
+    "category": "Traversing",
+    "tag": "Children",
+    "href": "./pages/traverse-children.html"
+  },
+  {
+    "title": "형제요소 traverse",
+    "description": "siblings()로 현재 선택한 요소를 제외한 형제 요소만 따로 제어해보세요.",
+    "category": "Traversing",
+    "tag": "Siblings",
+    "href": "./pages/traverse-siblings.html"
+  },
+  {
+    "title": "Filtering",
+    "description": "조건에 맞는 카드만 남기고 나머지를 흐리게 처리하는 필터링 패턴을 체험해보세요.",
+    "category": "Traversing",
+    "tag": "DOM",
+    "href": "./pages/filtering.html"
+  },
+  {
+    "title": "Text / HTML",
+    "description": "text(), html(), css()로 내용과 스타일을 직접 바꾸는 기본 조작을 보여줍니다.",
+    "category": "HTML / CSS",
+    "tag": "Basic",
+    "href": "./pages/text-html.html"
+  },
+  {
+    "title": "Value / Form",
+    "description": "입력값을 읽어서 결과에 반영하는 val() 기반 폼 처리 흐름을 직접 확인해보세요.",
+    "category": "Form",
+    "tag": "Input",
+    "href": "./pages/value-form.html"
+  },
+  {
+    "title": "Tabs with eq()",
+    "description": "탭 버튼의 순서와 패널 순서를 맞춰 active 탭만 보여주는 가장 대표적인 UI 패턴입니다.",
+    "category": "UI",
+    "tag": "Tabs",
+    "href": "./pages/tabs.html"
+  },
+  {
+    "title": "DOM Add / Remove",
+    "description": "append()와 remove()로 항목을 추가하고 삭제하는 DOM 조작 흐름을 직접 확인해보세요.",
+    "category": "DOM",
+    "tag": "Basic",
+    "href": "./pages/dom-add-remove.html"
+  },
+  {
+    "title": "prepend / before / after",
+    "description": "같은 요소라도 안, 앞, 뒤 어디에 넣느냐에 따라 위치가 달라지는 걸 비교해보세요.",
+    "category": "DOM",
+    "tag": "Insert",
+    "href": "./pages/prepend-before-after.html"
+  },
+  {
+    "title": "empty()",
+    "description": "컨테이너는 남겨두고 안쪽 자식 요소만 비우는 empty() 메서드를 체험해보세요.",
+    "category": "DOM",
+    "tag": "Cleanup",
+    "href": "./pages/empty.html"
+  },
+  {
+    "title": "Attr / Data",
+    "description": "data-* 값을 읽고 attr()로 속성을 바꾸는 기본 속성 제어 패턴을 보여줍니다.",
+    "category": "Attributes",
+    "tag": "Basic",
+    "href": "./pages/attr-data.html"
+  },
+  {
+    "title": "each() Loop",
+    "description": "여러 요소를 순회하면서 같은 작업을 반복 적용하는 each() 패턴을 확인해보세요.",
+    "category": "Loop",
+    "tag": "Flow",
+    "href": "./pages/each-loop.html"
+  },
+  {
+    "title": "animate()",
+    "description": "숫자 값 기반으로 위치를 바꾸며 움직이는 animate() 애니메이션을 보여줍니다.",
+    "category": "Effects",
+    "tag": "Motion",
+    "href": "./pages/animate.html"
+  },
+  {
+    "title": "dimension()",
+    "description": "width(), innerWidth(), outerWidth() 같은 치수 메서드 결과를 버튼 한 번으로 읽어옵니다.",
+    "category": "Measurement",
+    "tag": "Layout",
+    "href": "./pages/dimension.html"
+  },
+  {
+    "title": "Form Submit",
+    "description": "preventDefault()로 새로고침을 막고 제출값을 처리하는 폼 패턴을 체험해보세요.",
+    "category": "Form",
+    "tag": "Submit",
+    "href": "./pages/form-submit.html"
+  },
+  {
+    "title": "ajax load()",
+    "description": "외부 HTML 조각을 현재 페이지 일부에 끼워 넣는 load() 메서드를 확인해보세요.",
+    "category": "AJAX",
+    "tag": "Load",
+    "href": "./pages/ajax-load.html"
+  },
+  {
+    "title": "ajax get / post",
+    "description": "GET은 받아오고 POST는 전송한다는 기본 흐름을 같은 화면에서 비교해봅니다.",
+    "category": "AJAX",
+    "tag": "Request",
+    "href": "./pages/ajax-get-post.html"
+  },
+  {
+    "title": "wrap()",
+    "description": "요소를 새 래퍼로 감싸서 스타일 레이어를 하나 더 만드는 wrap() 메서드 데모입니다.",
+    "category": "DOM",
+    "tag": "Wrap",
+    "href": "./pages/wrap.html"
+  }
+]

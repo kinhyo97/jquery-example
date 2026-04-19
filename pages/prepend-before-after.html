@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>prepend / before / after</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/pages.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <main class="demo-page">
+    <div class="container">
+      <a class="back-link" href="../index.html">Back to Showcase</a>
+      <section class="demo-hero">
+        <p class="eyebrow">DOM</p>
+        <h1>prepend / before / after</h1>
+        <p>같은 텍스트를 어디에 넣느냐에 따라 요소 안, 앞, 뒤 위치가 달라지는 걸 바로 비교해보세요.</p>
+      </section>
+
+      <section class="demo-stage">
+        <div class="demo-controls">
+          <button type="button" class="btn-primary js-prepend">prepend</button>
+          <button type="button" class="btn-secondary js-before">before</button>
+          <button type="button" class="btn-secondary js-after">after</button>
+        </div>
+        <div class="marker-wrap">
+          <div class="marker-box js-marker-box">Target Box</div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="../js/common.js"></script>
+  <script>
+    $(function () {
+      $(".js-prepend").on("click", function () {
+        $(".js-marker-box").prepend('<span class="mini-tag">prepend</span>');
+      });
+
+      $(".js-before").on("click", function () {
+        $(".js-marker-box").before('<span class="mini-tag">before</span>');
+      });
+
+      $(".js-after").on("click", function () {
+        $(".js-marker-box").after('<span class="mini-tag">after</span>');
+      });
+    });
+  </script>
+</body>
+</html>
